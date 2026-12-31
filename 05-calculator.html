@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>calculator</title>
+
+    
+<style>
+.calculator {
+    width: 226px;
+    background: #0d1b31;
+    padding: 14px;
+    border-radius: 15px;
+}
+
+.display {
+    background: #1d2e45;
+    color: white;
+    text-align: right;
+    padding: 10px;
+    margin-bottom: 12px;
+}
+
+#expression {
+    font-size: 12px;
+}
+
+#result {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+}
+
+button {
+    background: #344b62;
+    color: white;
+    border: none;
+    padding: 8px;
+    font-size: 16px;
+}
+
+.keys button:nth-child(1),
+.keys button:nth-child(2) {
+    background: #637d98;
+}
+
+.keys button:nth-child(3),
+.keys button:nth-child(4),
+.keys button:nth-child(8),
+.keys button:nth-child(12),
+.keys button:nth-child(16) {
+    background: #ffdf00;
+    color: black;
+}
+
+.keys button:nth-child(17) {
+    grid-column: span 2;
+}
+
+.keys button:nth-child(19) {
+    background: #00bd88;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <div class="display">
+        <div id="expression"></div>
+        <div id="result">0</div>
+    </div>
+
+    <div class="keys">
+
+        <button class="special" onclick="deleteLast()">C</button>
+<button class="operator" onclick="chooseOperator('/')">⌫</button>
+<button class="operator" onclick="chooseOperator('%')">%</button>
+<button class="operator" onclick="chooseOperator('/')">÷</button>
+
+        <button onclick="addNumber('7')">7</button>
+        <button onclick="addNumber('8')">8</button>
+        <button onclick="addNumber('9')">9</button>
+        <button class="operator" onclick="chooseOperator('*')">×</button>
+
+        <button onclick="addNumber('4')">4</button>
+        <button onclick="addNumber('5')">5</button>
+        <button onclick="addNumber('6')">6</button>
+        <button class="operator" onclick="chooseOperator('-')">−</button>
+
+        <button onclick="addNumber('1')">1</button>
+        <button onclick="addNumber('2')">2</button>
+        <button onclick="addNumber('3')">3</button>
+        <button class="operator" onclick="chooseOperator('+')">+</button>
+
+        <button class="zero" onclick="addNumber('0')">0</button>
+        <button onclick="addNumber('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+
+    </div>
+</div>
+
+<script>
+    let firstNumber = "";
+    let secondNumber = "";
+    let operator = "";
+    let typingSecond = false;
+    let justCalculated = false;
+
+    function updateDisplay() {
+        document.getElementById("result").textContent =
+            typingSecond ? secondNumber : (firstNumber || "0");
+
+        let symbol = operator;
+
+        if (operator === "*") symbol = "×";
+        if (operator === "/") symbol = "÷";
+        if (operator === "-") symbol = "−";
+
+        document.getElementById("expression").textContent =
+            operator ? firstNumber + " " + symbol + " " + secondNumber : "";
+    }
+
+    function addNumber(number) {
+        if (justCalculated) {
+            firstNumber = "";
+            justCalculated = false;
+        }
+
+        let currentNumber = typingSecond ? secondNumber : firstNumber;
+
+        if (number === "." && currentNumber.includes(".")) {
+            return;
+        }
+
+        if (currentNumber === "" && number === ".") {
+            currentNumber = "0.";
+        } else if (currentNumber === "0" && number !== ".") {
+            currentNumber = number;
+        } else {
+            currentNumber += number;
+        }
+
+        if (typingSecond) {
+            secondNumber = currentNumber;
+        } else {
+            firstNumber = currentNumber;
+        }
+
+        updateDisplay();
+    }
+
+    function chooseOperator(op) {
+        if (firstNumber === "") return;
+
+        if (typingSecond && secondNumber !== "") {
+            calculate();
+
+            if (document.getElementById("result").textContent === "Error") {
+                return;
+            }
+        }
+
+        operator = op;
+        typingSecond = true;
+        secondNumber = "";
+        justCalculated = false;
+
+        updateDisplay();
+    }
+
+    function calculate() {
+        if (firstNumber === "" || secondNumber === "" || operator === "") {
+            return;
+        }
+
+        let num1 = Number(firstNumber);
+        let num2 = Number(secondNumber);
+        let answer;
+
+        if (operator === "+") {
+            answer = num1 + num2;
+        } else if (operator === "-") {
+            answer = num1 - num2;
+        } else if (operator === "*") {
+            answer = num1 * num2;
+        } else if (operator === "/") {
+            if (num2 === 0) {
+                document.getElementById("result").textContent = "Error";
+                document.getElementById("expression").textContent = "";
+                firstNumber = "";
+                secondNumber = "";
+                operator = "";
+                typingSecond = false;
+                return;
+            }
+            answer = num1 / num2;
+        } else if (operator === "%") {
+            answer = num1 % num2;
+        }
+
+        document.getElementById("expression").textContent =
+            firstNumber + " " + operator + " " + secondNumber;
+
+        firstNumber = String(answer);
+        secondNumber = "";
+        operator = "";
+        typingSecond = false;
+        justCalculated = true;
+
+        document.getElementById("result").textContent = firstNumber;
+    }
+
+    function clearCalculator() {
+        firstNumber = "";
+        secondNumber = "";
+        operator = "";
+        typingSecond = false;
+        justCalculated = false;
+
+        document.getElementById("expression").textContent = "";
+        document.getElementById("result").textContent = "0";
+    }
+
+    function deleteLast() {
+        if (justCalculated) {
+            clearCalculator();
+            return;
+        }
+
+        if (typingSecond) {
+            secondNumber = secondNumber.slice(0, -1);
+        } else {
+            firstNumber = firstNumber.slice(0, -1);
+        }
+
+        updateDisplay();
+    }
+
+    // Bonus: keyboard support
+    document.addEventListener("keydown", function(event) {
+        if (event.key >= "0" && event.key <= "9") {
+            addNumber(event.key);
+        } else if (event.key === ".") {
+            addNumber(".");
+        } else if (["+", "-", "*", "/", "%"].includes(event.key)) {
+            chooseOperator(event.key);
+        } else if (event.key === "Enter" || event.key === "=") {
+            calculate();
+        } else if (event.key === "Backspace") {
+            deleteLast();
+        } else if (event.key === "Escape") {
+            clearCalculator();
+        }
+    });
+</script>
+
+</body>
+</html>
