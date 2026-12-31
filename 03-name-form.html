@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Name Form</title>
+</head>
+<body>
+
+    <h2>Name Form</h2>
+
+    <label>First name:</label>
+    <input type="text" id="firstName">
+
+    <br>
+
+    <label>Last name:</label>
+    <input type="text" id="lastName">
+
+    <br>
+
+    <button onclick="showGreeting()">Submit</button>
+
+    <p id="greeting"></p>
+
+    <script>
+        function showGreeting() {
+            let first = document.getElementById("firstName").value;
+            let last = document.getElementById("lastName").value;
+
+            document.getElementById("greeting").textContent =
+                "Hello, " + first + " " + last;
+        }
+    </script>
+
+</body>
+</html>
