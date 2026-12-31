@@ -2,7 +2,25 @@
 <html>
 <head>
     <title>Name Form</title>
+
+    <style>
+        button {
+            background-color: black;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        #greeting {
+            font-weight: bold;
+            background-color: yellow;
+            padding: 3px;
+            display: inline-block;
+        }
+    </style>
 </head>
+
 <body>
 
     <h2>Name Form</h2>
@@ -10,14 +28,16 @@
     <label>First name:</label>
     <input type="text" id="firstName">
 
-    <br>
+    &nbsp;
 
     <label>Last name:</label>
     <input type="text" id="lastName">
 
-    <br>
+    &nbsp;
 
     <button onclick="showGreeting()">Submit</button>
+
+    <br>
 
     <p id="greeting"></p>
 
