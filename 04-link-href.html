@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>link-href</title>
+
+    <style>
+        button {
+            background-color: black;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        #result {
+            display: inline-block;
+            background-color: yellow;
+            font-weight: bold;
+            padding: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Read a Link</h2>
+
+    <a id="myLink" href="https://act.edu.et">
+    Visit our college
+    </a>
+
+    &nbsp;
+
+    <button onclick="showHref()">Show href</button>
+
+    <br>
+
+    <p id="result"></p>
+
+    <script>
+        function showHref() {
+            let link = document.getElementById("myLink").href;
+
+            document.getElementById("result").textContent = link;
+        }
+    </script>
+
+</body>
+</html>
