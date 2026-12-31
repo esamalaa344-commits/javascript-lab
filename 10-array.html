@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>array</title>
+</head>
+
+<body>
+
+    <input type="text" id="value">
+
+    <button onclick="addValue()">Add</button>
+    <button onclick="displayArray()">Display</button>
+
+    <p id="result"></p>
+
+    <script>
+        let numbers = [];
+
+        function addValue() {
+            let value = document.getElementById("value").value;
+
+            numbers.push(value);
+
+            document.getElementById("value").value = "";
+        }
+
+        function displayArray() {
+            let output = "";
+
+            for (let i = 0; i < numbers.length; i++) {
+                output += "Element " + i + " = " + numbers[i] + "<br>";
+            }
+
+            document.getElementById("result").innerHTML = output;
+        }
+    </script>
+
+</body>
+</html>
