@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>triangle</title>
+</head>
+
+<body>
+
+    Rows:
+    <input type="number" id="rows">
+
+    <button onclick="drawTriangle()">Draw</button>
+
+    <pre id="result"></pre>
+
+    <script>
+        function drawTriangle() {
+
+            let rows = Number(document.getElementById("rows").value);
+            let triangle = "";
+
+            if (rows < 1 || document.getElementById("rows").value === "") {
+                document.getElementById("result").textContent =
+                    "Please enter a valid number of rows.";
+                return;
+            }
+
+            for (let i = 1; i <= rows; i++) {
+
+                for (let j = 1; j <= i; j++) {
+                    triangle += "*";
+                }
+
+                triangle += "\n";
+            }
+
+            document.getElementById("result").textContent = triangle;
+        }
+    </script>
+
+</body>
+</html>
