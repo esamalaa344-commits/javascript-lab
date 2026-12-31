@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>day-time</title>
+</head>
+
+<body>
+
+    <p id="day"></p>
+    <p id="time"></p>
+
+    <script>
+        function showDateTime() {
+
+            let today = new Date();
+
+            let days = [
+                "Sunday", "Monday", "Tuesday",
+                "Wednesday", "Thursday", "Friday", "Saturday"
+            ];
+
+            let day = days[today.getDay()];
+
+            let hours = today.getHours();
+            let minutes = today.getMinutes();
+            let seconds = today.getSeconds();
+
+            let period = hours >= 12 ? "PM" : "AM";
+
+            hours = hours % 12;
+
+            if (hours === 0) {
+                hours = 12;
+            }
+
+            minutes = String(minutes).padStart(2, "0");
+            seconds = String(seconds).padStart(2, "0");
+
+            document.getElementById("day").innerHTML =
+    "<b>Today is:</b> " + day + ".";
+
+document.getElementById("time").innerHTML =
+    "<b>Current time is:</b> " + hours + " " + period +
+    " : " + minutes + " : " + seconds;
+        }
+
+        showDateTime();
+
+        setInterval(showDateTime, 1000);
+    </script>
+
+</body>
+</html>
